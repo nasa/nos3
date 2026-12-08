@@ -63,3 +63,6 @@ set(OSAL_CONFIG_MAX_MODULES             64)
 # continue, regardless of whether the privileged operation succeeded or not.
 set(OSAL_CONFIG_DEBUG_PERMISSIVE_MODE TRUE)
 
+
+# NOS3: resolve container hostnames in OS_SocketAddrFromString (SBN, TO_LAB)
+set(OSAL_CONFIG_INCLUDE_DNS TRUE)

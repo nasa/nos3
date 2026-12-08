@@ -60,10 +60,10 @@ typedef struct
     SAMPLE_NoArgs_cmd_t cmd8;
     /* 9 - Reset AP 34 - Leaving CONUS Region */
     SC_RtsEntryHeader_t hdr9;
-    LC_ResetAPStats_t cmd9;
+    LC_ResetAPStatsCmd_t cmd9;
     /* 10 - Enable AP 34 - Leaving CONUS Region */
     SC_RtsEntryHeader_t hdr10;
-    LC_SetAPState_t cmd10;
+    LC_SetAPStateCmd_t cmd10;
 } SC_RtsStruct031_t;
 
 /* Define the union to size the table correctly */
@@ -80,46 +80,46 @@ typedef union
 SC_RtsTable031_t SC_Rts031 = {    
 .rts = {
         /* 1 - Manager Note: Doing Science, Over CONUS Region */
-        .hdr1.TimeTag = 1,
+        .hdr1.WakeupCount = 1,
         .cmd1.CmdHeader = CFE_MSG_CMD_HDR_INIT(MGR_CMD_MID, SC_MEMBER_SIZE(cmd1), MGR_UPDATE_SCI_STATUS_CC, 0x00),
         .cmd1.U8 = SS_SCIENCE_OVER_CONUS,
         /* 2 - Increment Science Pass Counter */
-        .hdr2.TimeTag = 1,
+        .hdr2.WakeupCount = 1,
         .cmd2.CmdHeader = CFE_MSG_CMD_HDR_INIT(MGR_CMD_MID, SC_MEMBER_SIZE(cmd2), MGR_SCI_PASS_INC_CC, 0x00),
         /* 3 - Enable Star Tracker Switch on EPS*/
-        .hdr3.TimeTag = 1,
+        .hdr3.WakeupCount = 1,
         .cmd3.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_EPS_CMD_MID, SC_MEMBER_SIZE(cmd3), GENERIC_EPS_SWITCH_CC, 0x00),
         .cmd3.SwitchNumber = 1,
         .cmd3.State = 0xAA,
         /* 4 - Enable Star Tracker Application */
-        .hdr4.TimeTag = 1,
+        .hdr4.WakeupCount = 1,
         .cmd4.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_STAR_TRACKER_CMD_MID, SC_MEMBER_SIZE(cmd4), GENERIC_STAR_TRACKER_ENABLE_CC, 0x00),
         /* 5 - Set ADCS to INERTIAL_MODE */
-        .hdr5.TimeTag = 5,
+        .hdr5.WakeupCount = 5,
         .cmd5.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_ADCS_CMD_MID, SC_MEMBER_SIZE(cmd5), GENERIC_ADCS_SET_MODE_CC, 0x00),
         .cmd5.Mode = INERTIAL_MODE,
         /* 6 - Set ADCS Inertial Quaternion to 0, 0, 0, 1 */
-        .hdr6.TimeTag = 5,
+        .hdr6.WakeupCount = 5,
         .cmd6.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_ADCS_CMD_MID, SC_MEMBER_SIZE(cmd6), GENERIC_ADCS_INERTIAL_QUATERNION_CC, 0x00),
         .cmd6.qbn = {0.0f, 0.0f, 0.0f, 1.0f},
         /* 7 - Enable Instrument Switch on EPS*/
-        .hdr7.TimeTag = 1,
+        .hdr7.WakeupCount = 1,
         .cmd7.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_EPS_CMD_MID, SC_MEMBER_SIZE(cmd7), GENERIC_EPS_SWITCH_CC, 0x00),
         .cmd7.SwitchNumber = 0,
         .cmd7.State = 0xAA,
         /* 8 - Enable Instrument Application */
-        .hdr8.TimeTag = 1,
+        .hdr8.WakeupCount = 1,
         .cmd8.CmdHeader = CFE_MSG_CMD_HDR_INIT(SAMPLE_CMD_MID, SC_MEMBER_SIZE(cmd8), SAMPLE_ENABLE_CC, 0x00),
         /* 9 - Reset AP 34 - Leaving CONUS Region */
-        .hdr9.TimeTag = 1,
-        .cmd9.CmdHeader = CFE_MSG_CMD_HDR_INIT(LC_CMD_MID, SC_MEMBER_SIZE(cmd9), LC_RESET_AP_STATS_CC, 0x00),
-        .cmd9.APNumber = 34,
-        .cmd9.Padding = 0,
+        .hdr9.WakeupCount = 1,
+        .cmd9.CommandHeader = CFE_MSG_CMD_HDR_INIT(LC_CMD_MID, SC_MEMBER_SIZE(cmd9), LC_RESET_AP_STATS_CC, 0x00),
+        .cmd9.Payload.APNumber = 34,
+        .cmd9.Payload.Padding = 0,
         /* 10 - Enable AP 34 - Leaving CONUS Region */
-        .hdr10.TimeTag = 1,
-        .cmd10.CmdHeader = CFE_MSG_CMD_HDR_INIT(LC_CMD_MID, SC_MEMBER_SIZE(cmd10), LC_SET_AP_STATE_CC, 0x00),
-        .cmd10.APNumber = 34,
-        .cmd10.NewAPState = LC_APSTATE_ACTIVE,
+        .hdr10.WakeupCount = 1,
+        .cmd10.CommandHeader = CFE_MSG_CMD_HDR_INIT(LC_CMD_MID, SC_MEMBER_SIZE(cmd10), LC_SET_AP_STATE_CC, 0x00),
+        .cmd10.Payload.APNumber = 34,
+        .cmd10.Payload.NewAPState = LC_APSTATE_ACTIVE,
     }
 };
 

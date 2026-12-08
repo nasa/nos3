@@ -117,7 +117,7 @@ typedef struct
 
     /* 11 - Start RTS 37*/
     SC_RtsEntryHeader_t hdr11;
-    SC_RtsCmd_t cmd11;
+    SC_StartRtsCmd_t cmd11;
 
 } SC_RtsStruct037_t;
 
@@ -135,56 +135,56 @@ typedef union
 SC_RtsTable037_t SC_Rts037 = {    
 .rts = {
         /* 1 - Disable Instrument Application */
-        .hdr1.TimeTag = 10,
+        .hdr1.WakeupCount = 10,
         .cmd1.CmdHeader = CFE_MSG_CMD_HDR_INIT(SAMPLE_CMD_MID, SC_MEMBER_SIZE(cmd1), SAMPLE_DISABLE_CC, 0x00),
         
         /* 2 - RW noop command */
-        .hdr2.TimeTag = 30,
+        .hdr2.WakeupCount = 30,
         .cmd2.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_RW_APP_CMD_MID, SC_MEMBER_SIZE(cmd2), GENERIC_RW_ENABLE_CC, 0x00),
         .cmd3.wheel_number = 2,
 
         /* 3 - Set RW 0 to disable */
-        .hdr3.TimeTag = 10,
+        .hdr3.WakeupCount = 10,
         .cmd3.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_RW_APP_CMD_MID, SC_MEMBER_SIZE(cmd3), GENERIC_RW_DISABLE_CC, 0x00),
         .cmd3.wheel_number = 0,
 
         /* 4 - Enable Star Tracker Switch 7 on EPS*/
-        .hdr4.TimeTag = 30,
+        .hdr4.WakeupCount = 30,
         .cmd4.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_EPS_CMD_MID, SC_MEMBER_SIZE(cmd4), GENERIC_EPS_SWITCH_CC, 0x00),
         .cmd4.SwitchNumber = 7,
         .cmd4.State = 0xaa,
 
         /* 5 - Disable Star Tracker Switch 7 on EPS*/
-        .hdr5.TimeTag = 360,
+        .hdr5.WakeupCount = 360,
         .cmd5.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_EPS_CMD_MID, SC_MEMBER_SIZE(cmd5), GENERIC_EPS_SWITCH_CC, 0x00),
         .cmd5.SwitchNumber = 7,
         .cmd5.State = 0x00,
 
         /* 6 - Set RW 0 to enable */
-        .hdr6.TimeTag = 10,
+        .hdr6.WakeupCount = 10,
         .cmd6.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_RW_APP_CMD_MID, SC_MEMBER_SIZE(cmd6), GENERIC_RW_ENABLE_CC, 0x00),
         .cmd6.wheel_number = 0,
 
         /* 7 - Disable Instrument Application */
-        .hdr7.TimeTag = 120,
+        .hdr7.WakeupCount = 120,
         .cmd7.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_CSS_CMD_MID, SC_MEMBER_SIZE(cmd7), GENERIC_CSS_DISABLE_CC, 0x00),
 
         /* 8 - Disable Instrument Application */
-        .hdr8.TimeTag = 5,
+        .hdr8.WakeupCount = 5,
         .cmd8.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_FSS_CMD_MID, SC_MEMBER_SIZE(cmd8), GENERIC_FSS_DISABLE_CC, 0x00),
 
         /* 9 - Disable Instrument Application */
-        .hdr9.TimeTag = 5,
+        .hdr9.WakeupCount = 5,
         .cmd9.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_MAG_CMD_MID, SC_MEMBER_SIZE(cmd9), GENERIC_MAG_DISABLE_CC, 0x00),
 
         /* 10 - Disable Instrument Application */
-        .hdr10.TimeTag = 5,
+        .hdr10.WakeupCount = 5,
         .cmd10.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_STAR_TRACKER_CMD_MID, SC_MEMBER_SIZE(cmd10), GENERIC_STAR_TRACKER_DISABLE_CC, 0x00),
 
         /* 11 - Start RTS 37 (Random Errors) */
-        .hdr11.TimeTag = 15,
-        .cmd11.CmdHeader = CFE_MSG_CMD_HDR_INIT(SC_CMD_MID, SC_MEMBER_SIZE(cmd11), SC_START_RTS_CC, 0x00),
-        .cmd11.RtsId = 37,
+        .hdr11.WakeupCount = 15,
+        .cmd11.CommandHeader = CFE_MSG_CMD_HDR_INIT(SC_CMD_MID, SC_MEMBER_SIZE(cmd11), SC_START_RTS_CC, 0x00),
+        .cmd11.Payload.RtsNum = SC_RTS_NUM_INITIALIZER(37),
         
     }
 };

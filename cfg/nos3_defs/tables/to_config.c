@@ -125,7 +125,7 @@ TO_ConfigTable_t to_ConfigTable =
        {CFE_SB_MSGID_WRAP_VALUE(FM_FILE_INFO_TLM_MID),         {0,0},  5,   0x0001,     TO_GROUP_APP | TO_MGROUP_ONE, 0,1},
        {CFE_SB_MSGID_WRAP_VALUE(FM_DIR_LIST_TLM_MID),          {0,0},  5,   0x0001,     TO_GROUP_APP | TO_MGROUP_ONE, 0,1},
        {CFE_SB_MSGID_WRAP_VALUE(FM_OPEN_FILES_TLM_MID),        {0,0},  5,   0x0001,     TO_GROUP_APP | TO_MGROUP_ONE, 0,1},
-       {CFE_SB_MSGID_WRAP_VALUE(FM_FREE_SPACE_TLM_MID),        {0,0},  5,   0x0001,     TO_GROUP_APP | TO_MGROUP_ONE, 0,1},
+       {CFE_SB_MSGID_WRAP_VALUE(FM_MONITOR_TLM_MID),        {0,0},  5,   0x0001,     TO_GROUP_APP | TO_MGROUP_ONE, 0,1},
        {CFE_SB_MSGID_WRAP_VALUE(SC_HK_TLM_MID),                {0,0},  5,   0x0001,     TO_GROUP_APP | TO_MGROUP_ONE, 0,1},
        {CFE_SB_MSGID_WRAP_VALUE(LC_HK_TLM_MID),                {0,0},  5,   0x0001,     TO_GROUP_APP | TO_MGROUP_ONE, 0,1},
        {CFE_SB_MSGID_WRAP_VALUE(DS_HK_TLM_MID),                {0,0},  5,   0x0001,     TO_GROUP_APP | TO_MGROUP_ONE, 0,1},

@@ -31,7 +31,9 @@
 ** Include Files
 */
 #include "cfe_tbl_filedef.h"  /* Required to obtain the CFE_TBL_FILEDEF macro definition */
-#include "to_lab_sub_table.h"
+#include "cfe_sb_api_typedefs.h"
+#include "to_lab_tbl.h"
+#include "cfe_msgids.h"
 #include "to_lab_msgids.h"
 #include "ci_lab_msgids.h"
 
@@ -147,4 +149,4 @@ TO_LAB_Subs_t TO_LAB_Subs =
     }
 };
 
-CFE_TBL_FILEDEF(TO_LAB_Subs, TO_LAB_APP.TO_LAB_Subs, TO Lab Sub Tbl, to_lab_sub.tbl)
+CFE_TBL_FILEDEF(TO_LAB_Subs, TO_LAB_APP.Subscriptions, TO Lab Sub Tbl, to_lab_sub.tbl)
