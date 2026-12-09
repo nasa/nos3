@@ -79,15 +79,15 @@ typedef union
 SC_RtsTable036_t SC_Rts036 = {    
 .rts = {
         /* 11 - Disable Instrument Application */
-        .hdr11.TimeTag = 1,
+        .hdr11.WakeupCount = 1,
         .cmd11.CmdHeader = CFE_MSG_CMD_HDR_INIT(SAMPLE_CMD_MID, SC_MEMBER_SIZE(cmd11), SAMPLE_DISABLE_CC, 0x00),
         /* 12 - Disable Instrument Switch on EPS*/
-        .hdr12.TimeTag = 1,
+        .hdr12.WakeupCount = 1,
         .cmd12.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_EPS_CMD_MID, SC_MEMBER_SIZE(cmd12), GENERIC_EPS_SWITCH_CC, 0x00),
         .cmd12.SwitchNumber = 0,
         .cmd12.State = 0x00,
         /* 13 - Restart CFS*/
-        .hdr13.TimeTag = 1,
+        .hdr13.WakeupCount = 1,
         .cmd13.CommandHeader = CFE_MSG_CMD_HDR_INIT(CFE_ES_CMD_MID, SC_MEMBER_SIZE(cmd13), CFE_ES_RESTART_CC, 0x00),
         .cmd13.Payload.RestartType = 1,
         

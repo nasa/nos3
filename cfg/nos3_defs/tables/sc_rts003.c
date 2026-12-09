@@ -64,31 +64,31 @@ typedef union
 SC_RtsTable003_t SC_Rts003 = {
 .rts = {
         /* 1 - Enable CSS */
-        .hdr1.TimeTag = 1,
+        .hdr1.WakeupCount = 1,
         .cmd1.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_CSS_CMD_MID, SC_MEMBER_SIZE(cmd1), GENERIC_CSS_ENABLE_CC, 0x00),
 
         /* 2 - Enable FSS */
-        .hdr2.TimeTag = 1,
+        .hdr2.WakeupCount = 1,
         .cmd2.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_FSS_CMD_MID, SC_MEMBER_SIZE(cmd2), GENERIC_FSS_ENABLE_CC, 0x00),
 
         /* 3 - Enable IMU */
-        .hdr3.TimeTag = 1,
+        .hdr3.WakeupCount = 1,
         .cmd3.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_IMU_CMD_MID, SC_MEMBER_SIZE(cmd3), GENERIC_IMU_ENABLE_CC, 0x00),
 
         /* 4 - Enable MAG */
-        .hdr4.TimeTag = 1,
+        .hdr4.WakeupCount = 1,
         .cmd4.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_MAG_CMD_MID, SC_MEMBER_SIZE(cmd4), GENERIC_MAG_ENABLE_CC, 0x00),
 
         /* 5 - Enable torquers */
-        .hdr5.TimeTag = 1,
+        .hdr5.WakeupCount = 1,
         .cmd5.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_TORQUER_CMD_MID, SC_MEMBER_SIZE(cmd5), GENERIC_TORQUER_ENABLE_CC, 0x00),
 
         /* 6 - Enable GPS */
-        .hdr6.TimeTag = 1,
+        .hdr6.WakeupCount = 1,
         .cmd6.CmdHeader = CFE_MSG_CMD_HDR_INIT(NOVATEL_OEM615_CMD_MID, SC_MEMBER_SIZE(cmd6), NOVATEL_OEM615_ENABLE_CC, 0x00),
 
         /* 7 - Set ADCS to SUNSAFE_MODE */
-        .hdr7.TimeTag = 5,
+        .hdr7.WakeupCount = 5,
         .cmd7.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_ADCS_CMD_MID, SC_MEMBER_SIZE(cmd7), GENERIC_ADCS_SET_MODE_CC, 0x00),
         .cmd7.Mode = SUNSAFE_MODE,
     }
