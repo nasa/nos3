@@ -35,3 +35,9 @@ set(KEY_INTERNAL ON CACHE BOOL "Key Module - Internal" FORCE)
 set(MC_INTERNAL ON CACHE BOOL "Monitoring and Control - Internal" FORCE)
 # set(SA_FILE OFF CACHE BOOL "Save Security Association to File" FORCE)
 set(SA_INTERNAL ON CACHE BOOL "Security Association - Internal" FORCE)
+
+# cFS v7: suppress the same GCC false positives that upstream's sample_defs does
+# (replaces the old NOS3 cFE EVS snprintf patch)
+add_compile_options_if_available(C
+  -Wno-format-overflow -Wno-format-truncation -Wno-stringop-overflow -Wno-stringop-truncation
+)

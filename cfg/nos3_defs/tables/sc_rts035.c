@@ -54,10 +54,10 @@ typedef struct
     GENERIC_EPS_Switch_cmd_t cmd6;
     /* 7 - Reset AP 31 - Do Science, Entering HI Region */
     SC_RtsEntryHeader_t hdr7;
-    LC_ResetAPStats_t cmd7;
+    LC_ResetAPStatsCmd_t cmd7;
     /* 8 - Enable AP 31 - Do Science, Entering HI Region */
     SC_RtsEntryHeader_t hdr8;
-    LC_SetAPState_t cmd8;
+    LC_SetAPStateCmd_t cmd8;
 } SC_RtsStruct035_t;
 
 /* Define the union to size the table correctly */
@@ -74,39 +74,39 @@ typedef union
 SC_RtsTable035_t SC_Rts035 = {    
 .rts = {
         /* 1 - Manager Note: Idle Science, Left HI Region */
-        .hdr1.TimeTag = 1,
+        .hdr1.WakeupCount = 1,
         .cmd1.CmdHeader = CFE_MSG_CMD_HDR_INIT(MGR_CMD_MID, SC_MEMBER_SIZE(cmd1), MGR_UPDATE_SCI_STATUS_CC, 0x00),
         .cmd1.U8 = SS_NO_SCIENCE_LEFT_HI,
         /* 2 - Disable Instrument Application */
-        .hdr2.TimeTag = 1,
+        .hdr2.WakeupCount = 1,
         .cmd2.CmdHeader = CFE_MSG_CMD_HDR_INIT(SAMPLE_CMD_MID, SC_MEMBER_SIZE(cmd2), SAMPLE_DISABLE_CC, 0x00),
         /* 3 - Disable Instrument Switch on EPS*/
-        .hdr3.TimeTag = 1,
+        .hdr3.WakeupCount = 1,
         .cmd3.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_EPS_CMD_MID, SC_MEMBER_SIZE(cmd3), GENERIC_EPS_SWITCH_CC, 0x00),
         .cmd3.SwitchNumber = 0,
         .cmd3.State = 0x00,
         /* 4 - Set ADCS to SUNSAFE_MODE */
-        .hdr4.TimeTag = 5,
+        .hdr4.WakeupCount = 5,
         .cmd4.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_ADCS_CMD_MID, SC_MEMBER_SIZE(cmd4), GENERIC_ADCS_SET_MODE_CC, 0x00),
         .cmd4.Mode = SUNSAFE_MODE,
         /* 5 - Disable Star Tracker Application */
-        .hdr5.TimeTag = 1,
+        .hdr5.WakeupCount = 1,
         .cmd5.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_STAR_TRACKER_CMD_MID, SC_MEMBER_SIZE(cmd5), GENERIC_STAR_TRACKER_DISABLE_CC, 0x00),
         /* 6 - Disable Star Tracker Switch on EPS*/
-        .hdr6.TimeTag = 1,
+        .hdr6.WakeupCount = 1,
         .cmd6.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_EPS_CMD_MID, SC_MEMBER_SIZE(cmd6), GENERIC_EPS_SWITCH_CC, 0x00),
         .cmd6.SwitchNumber = 1,
         .cmd6.State = 0x00,
         /* 7 - Reset AP 32 - Do Science, Entering HI Region */
-        .hdr7.TimeTag = 1,
-        .cmd7.CmdHeader = CFE_MSG_CMD_HDR_INIT(LC_CMD_MID, SC_MEMBER_SIZE(cmd7), LC_RESET_AP_STATS_CC, 0x00),
-        .cmd7.APNumber = 32,
-        .cmd7.Padding = 0,
+        .hdr7.WakeupCount = 1,
+        .cmd7.CommandHeader = CFE_MSG_CMD_HDR_INIT(LC_CMD_MID, SC_MEMBER_SIZE(cmd7), LC_RESET_AP_STATS_CC, 0x00),
+        .cmd7.Payload.APNumber = 32,
+        .cmd7.Payload.Padding = 0,
         /* 8 - Enable AP 32 - Do Science, Entering HI Region */
-        .hdr8.TimeTag = 1,
-        .cmd8.CmdHeader = CFE_MSG_CMD_HDR_INIT(LC_CMD_MID, SC_MEMBER_SIZE(cmd8), LC_SET_AP_STATE_CC, 0x00),
-        .cmd8.APNumber = 32,
-        .cmd8.NewAPState = LC_APSTATE_ACTIVE,
+        .hdr8.WakeupCount = 1,
+        .cmd8.CommandHeader = CFE_MSG_CMD_HDR_INIT(LC_CMD_MID, SC_MEMBER_SIZE(cmd8), LC_SET_AP_STATE_CC, 0x00),
+        .cmd8.Payload.APNumber = 32,
+        .cmd8.Payload.NewAPState = LC_APSTATE_ACTIVE,
     }
 };
 

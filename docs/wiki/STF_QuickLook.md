@@ -179,8 +179,8 @@ A summary of the current RTSs for the STF mission are captured below:
   * Stop science in MGR, SS_NO_SCIENCE_LEFT_AK
   * Disable instrument application
   * Disable instrument EPS switch
-  * Reset AP31
-  * Set AP31 active
+  * Reset AP30
+  * Set AP30 active
 * [sc_rts034.c](https://github.com/nasa/nos3/blob/dev/cfg/nos3_defs/tables/sc_rts034.c) - Science Idle, Left CONUS
   * Stop science in MGR, SS_NO_SCIENCE_LEFT_CONUS
   * Disable instrument application
@@ -191,8 +191,8 @@ A summary of the current RTSs for the STF mission are captured below:
   * Stop science in MGR, SS_NO_SCIENCE_LEFT_HI
   * Disable instrument application
   * Disable instrument EPS switch
-  * Reset AP31
-  * Set AP31 active
+  * Reset AP32
+  * Set AP32 active
 
 Note that if an RTS number is not in the above list, it will use the default table available which typically performs no operation (NOOP) commands.
 

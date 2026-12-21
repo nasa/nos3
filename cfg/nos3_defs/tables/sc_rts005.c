@@ -37,18 +37,18 @@ typedef union
 SC_RtsTable005_t SC_Rts005 = {    
 .rts = {
         /* 1 - Sample Configuration 123 */
-        .hdr1.TimeTag = 1,
+        .hdr1.WakeupCount = 1,
         .cmd1.CmdHeader = CFE_MSG_CMD_HDR_INIT(SAMPLE_CMD_MID, SC_MEMBER_SIZE(cmd1), SAMPLE_CONFIG_CC, 0x00),
         .cmd1.DeviceCfg = CFE_MAKE_BIG32(123),
 
         /* 2 - Radio Proximity Run Rts5 */
-        .hdr2.TimeTag = 1,
+        .hdr2.WakeupCount = 1,
         .cmd2.CmdHeader = CFE_MSG_CMD_HDR_INIT(GENERIC_RADIO_CMD_MID, SC_MEMBER_SIZE(cmd2), GENERIC_RADIO_PROXIMITY_CC, 0x00),
         .cmd2.SCID = 0,
         .cmd2.Payload = {0x18, 0xA9, 0xC0, 0x00, 0x00, 0x05, 0x04, 0x00, 0x05, 0x00, 0x00, 0x00},
 
         /* 3 - CAM NOOP */ 
-        .hdr3.TimeTag = 1,
+        .hdr3.WakeupCount = 1,
         .cmd3.CmdHeader = CFE_MSG_CMD_HDR_INIT(CAM_CMD_MID, SC_MEMBER_SIZE(cmd3), CAM_NOOP_CC, 0x00),
     }
 };

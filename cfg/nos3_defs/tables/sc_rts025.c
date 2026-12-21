@@ -27,7 +27,7 @@ typedef struct
 {
     /* 1 - Disable AP 25: Science_Reboot to Science */
     SC_RtsEntryHeader_t hdr1;
-    LC_SetAPState_t cmd1;
+    LC_SetAPStateCmd_t cmd1;
     /* 2 - Set MGR from Science_Reboot to Science Mode */
     SC_RtsEntryHeader_t hdr2;
     MGR_U8_cmd_t cmd2;
@@ -47,12 +47,12 @@ typedef union
 SC_RtsTable025_t SC_Rts025 = {    
 .rts = {
         /* 1 - Disable AP 25 - Science_Reboot to Science Mode */  
-        .hdr1.TimeTag = 1,
-        .cmd1.CmdHeader = CFE_MSG_CMD_HDR_INIT(LC_CMD_MID, SC_MEMBER_SIZE(cmd1), LC_SET_AP_STATE_CC, 0x00),
-        .cmd1.APNumber = 25,
-        .cmd1.NewAPState = LC_APSTATE_DISABLED,
+        .hdr1.WakeupCount = 1,
+        .cmd1.CommandHeader = CFE_MSG_CMD_HDR_INIT(LC_CMD_MID, SC_MEMBER_SIZE(cmd1), LC_SET_AP_STATE_CC, 0x00),
+        .cmd1.Payload.APNumber = 25,
+        .cmd1.Payload.NewAPState = LC_APSTATE_DISABLED,
         /* 2 - Set MGR from Science_Reboot to Science Mode */
-        .hdr2.TimeTag = 0,
+        .hdr2.WakeupCount = 0,
         .cmd2.CmdHeader = CFE_MSG_CMD_HDR_INIT(MGR_CMD_MID, SC_MEMBER_SIZE(cmd2), MGR_SET_MODE_CC, 0x00),
         .cmd2.U8 = MGR_SCIENCE_MODE,
     }

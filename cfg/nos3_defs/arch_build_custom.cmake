@@ -67,3 +67,6 @@ if (CFE_SYSTEM_PSPNAME STREQUAL "nos-linux")
     SET(OSAL_LINK_LIBS ${NOSENGINE_LIBRARIES} noslink)
     message(STATUS "Set NOS Engine Libraries")
 endif()
+
+# NOS3: let every app and table see all apps' public headers (replaces per-fork CMake patches)
+include_directories(${APPLICATION_PLATFORM_INC_LIST})

@@ -37,6 +37,35 @@ First, we will try adjusting an RTS in NOS3 and running it as a simulator/FlatSa
  * Edit this to send NOOP commands to the sample simulator three times, once every five seconds, until it looks something like the following:
 ![RTS006 Edited](./_static/scenario_patching/rts006_edited.png)
  * Also include `#include "sample_app.h"` at the top, or there will be a compiler error.
+ * _Note: the screenshots above show the pre-cFS-v7 RTS format. Since the cFS v7.0.1 update, an RTS entry header holds a relative `WakeupCount` (not `TimeTag`) and each command is initialized as a whole. The edited table should look like this:_
+
+```c
+typedef struct
+{
+    SC_RtsEntryHeader_t hdr1;
+    SAMPLE_NoArgs_cmd_t cmd1;
+    SC_RtsEntryHeader_t hdr2;
+    SAMPLE_NoArgs_cmd_t cmd2;
+    SC_RtsEntryHeader_t hdr3;
+    SAMPLE_NoArgs_cmd_t cmd3;
+} SC_RtsStruct006_t;
+
+/* ... union and SC_MEMBER_SIZE as in the original file ... */
+
+SC_RtsTable006_t SC_Rts006 = {
+    /* 1 */
+    .rts.hdr1.WakeupCount = 0,
+    .rts.cmd1             = { CFE_MSG_CMD_HDR_INIT(SAMPLE_CMD_MID, SC_MEMBER_SIZE(cmd1), SAMPLE_NOOP_CC, 0x00) },
+
+    /* 2 */
+    .rts.hdr2.WakeupCount = 5,
+    .rts.cmd2             = { CFE_MSG_CMD_HDR_INIT(SAMPLE_CMD_MID, SC_MEMBER_SIZE(cmd2), SAMPLE_NOOP_CC, 0x00) },
+
+    /* 3 */
+    .rts.hdr3.WakeupCount = 5,
+    .rts.cmd3             = { CFE_MSG_CMD_HDR_INIT(SAMPLE_CMD_MID, SC_MEMBER_SIZE(cmd3), SAMPLE_NOOP_CC, 0x00) }
+};
+```
 
 In a real scenario, nothing would be pushed directly to the spacecraft without first being tested.
 We will do this in NOS3 by running the typical sequence of commands:
